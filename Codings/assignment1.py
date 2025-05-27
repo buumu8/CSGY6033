@@ -11,15 +11,18 @@ def longestSubArray(A):
             elif A[i] > x[-1]:
                 temp = x.copy()
                 temp.append(A[i])
-                # del my_list[-1]
-                if j < len(my_list) - 1:
-                    next = my_list[j + 1]
-                    if len(next) == len(temp):
-                        my_list.remove(next)
-                my_list.append(temp)
+                index = 0
+                for k, y in enumerate(my_list):
+                    if len(y) == len(temp):
+                        index = k
+                if len(temp) == len(my_list[index]):
+                    my_list[index] = temp
+                else:
+                    my_list.append(temp)
                 break
 
     print(my_list)
 
 
 longestSubArray([9, 6, 27, 12, 11, 31, 12, 42, 34, 44, 19, 24, 7, 4, 3, 13, 21])
+longestSubArray([6, 13, 3, 10, 4, 2, 7, 15, 9, 1, 5, 8, 12, 14])
