@@ -12,10 +12,10 @@ def longestSubArray(A):
                 temp = x.copy()
                 temp.append(A[i])
                 # del my_list[-1]
-
-                for y in my_list:
-                    if len(y) == len(temp):
-                        my_list.remove(y)
+                if j < len(my_list) - 1:
+                    next = my_list[j + 1]
+                    if len(next) == len(temp):
+                        my_list.remove(next)
                 my_list.append(temp)
                 break
 
