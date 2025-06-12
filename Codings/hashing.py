@@ -34,13 +34,16 @@ def quad_probe(A, m, a, b):
         i = item % m
         if res[i] == " ":
             res[i] = f"{item}"
+            # print(f"{item} % {m} = {i}")
         else:
             # Quadratic Probing
             j = 1
+            # print(f"{item} % {m} = {i} duplicated!!")
             while j < m:
                 h = (item + a * j + b * (j**2)) % m
                 if res[h] == " ":
                     res[h] = f"{item}"
+                    # print(f"  h({item},{j}) = {h}")
                     break
                 j += 1
     print("quad:\t", res)
@@ -52,23 +55,31 @@ def double_hash(A, m):
         i = a % m
         if res[i] == " ":
             res[i] = f"{a}"
+            print(f"{a} % {m} = {i}")
         else:
             # Double Hash
             # h_2 = ((k + 1)**2)%m
-            h = ((a + 1) ** 2) % m
+            # h = ((a + 1) ** 2) % m
+            # h = (k**2 + k + 1 ) % m
+            # h = (a**2 + a + 1) % m
             j = 1
+            h = (a + 2 * j + 3 * (j**2)) % m
+            print(f"{a} % {m} = {i} duplicated!! h = {h}")
+
             while j < m:
                 ind = (i + j * h) % m
                 if res[ind] == " ":
                     res[ind] = f"{a}"
+                    print(f"  ({i} + {j} * {h}) % {m} = {ind}")
                     break
                 j += 1
-                # print(a, i, j, h, ind)
     print("double:\t", res)
 
 
-arr = [2, 23, 14, 27, 16, 20, 21, 29, 37, 65, 39]
-hash_chain(arr, 13)
-linear_probe(arr, 13)
-quad_probe(arr, 13, 1, 2)
-double_hash(arr, 13)
+# arr = [2, 23, 14, 27, 16, 20, 21, 29, 37, 65, 39]
+arr = [45, 345, 113, 118, 20, 130, 83, 325, 22, 39, 24, 65]
+print(f"A = \t{arr}")
+hash_chain(arr, 17)
+linear_probe(arr, 17)
+quad_probe(arr, 17, 2, 3)
+double_hash(arr, 17)
